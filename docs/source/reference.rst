@@ -304,8 +304,11 @@ a test, it checks the fixtures to see if one of them is a
 :func:`trio.run`. So if your test requests one of these fixtures, it
 automatically uses that clock.
 
-If you implement your own :class:`~trio.abc.Clock`, and implement a
-fixture that returns it, then it will work the same way.
+To use a custom :class:`~trio.abc.Clock`, return it from a synchronous
+``@pytest.fixture`` and request that fixture by name in your test.
+pytest-trio needs the clock before it calls :func:`trio.run`. A fixture
+defined with ``async def`` runs inside Trio, so the clock it returns
+cannot become the clock for that run.
 
 Of course, like any pytest fixture, you also get the actual object
 available. For example, you can call
