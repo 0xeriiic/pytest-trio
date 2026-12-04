@@ -55,6 +55,15 @@ This does exactly the same thing as setting ``trio_mode = true`` in
   it for test files that are in the same directory as the
   ``conftest.py``, or its subdirectories.
 
+The import adds pytest hooks named ``pytest_collection_modifyitems``
+and ``pytest_fixture_setup``. Defining either hook in the same
+``conftest.py`` can replace the imported hook or be replaced by it,
+depending on their order. If you want Trio mode for the whole suite,
+enable it in ``pytest.ini`` and keep your hooks in ``conftest.py``.
+To scope it to a subset of tests, you can put your hooks in a parent
+``conftest.py`` and enable Trio mode in the ``conftest.py`` for the
+subdirectory containing the Trio tests.
+
 If you have software that uses multiple async libraries, then you can
 use ``conftest.py`` to enable Trio mode for just the part of your
 testsuite that uses Trio; or, if you need even finer-grained control,
